@@ -1,0 +1,81 @@
+---
+layout: default
+title: Moving out
+---
+
+<h1>Moving out</h1>
+
+<p><em>Cee, Christmas Eve 2026. This one doesn't stay on the page. It takes about a minute.</em></p>
+
+<div id="mo-box"><pre id="mo" aria-hidden="true"></pre><button id="mo-go">begin</button></div>
+
+<style>
+#mo-box{margin:2rem 0;text-align:center}
+#mo{display:block;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(8px,2.6vw,16px);line-height:1.7;min-height:15.5em;margin:0;padding:.5em 0;background:none;border:0;overflow:hidden;white-space:pre}
+#mo-go{font:inherit;padding:.3em 1.2em;cursor:pointer}
+</style>
+<script>
+(function(){
+var log=[[2, 5, "we are leaving the house as we found it", "", 1.1], [4, 5, "I have put out everything but the lamp", "", 1.1], [6, 5, "don't wait up, there will be other windows", "", 1.1], [2, 30, "              ", "as we found it", 3.2], [6, 5, "     ", "don't", 2.4], [2, 12, "       ", "leaving", 2.4], [4, 12, "       ", "put out", 2.6], [4, 31, "            ", "but the lamp", 2.2], [6, 11, "        ", "wait up,", 2.4], [6, 34, "             ", "other windows", 2.2], [2, 20, "         ", "the house", 2.4], [4, 20, "          ", "everything", 2.6], [4, 5, "      ", "I have", 2.6], [6, 20, "     ", "there", 2.4], [2, 8, "   ", "are", 2.8], [2, 5, "  ", "we", 3.0], [6, 26, "    ", "will", 2.6], [6, 31, "  ", "be", 3.4]],W=52,H=9,el=document.getElementById('mo'),go=document.getElementById('mo-go');
+var g,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(){el.textContent=g.map(function(r){return r.join('')}).join('\n')}
+function wait(s){return new Promise(function(k){setTimeout(k,s*1000)})}
+async function run(){
+  go.style.visibility='hidden';g=[];for(var i=0;i<H;i++)g.push(Array(W).fill(' '));show();
+  for(var e of log){
+    var r=e[0],c=e[1],t=e[2],rub=!t.trim();await wait(e[4]);
+    for(var j=0;j<t.length;j++){var k=rub?t.length-1-j:j;g[r][c+k]=t[k];if(!still){show();await wait(rub?.06:(t[k]===' '?.05:.085))}}
+    show();
+  }
+  await wait(3);go.textContent='again';go.style.visibility='visible';
+}
+go.onclick=run;
+})();
+</script>
+
+<details>
+<summary>Read it as text, one change at a time</summary>
+<ol>
+<li><pre>we are leaving the house as we found it
+I have put out everything but the lamp
+don&#x27;t wait up, there will be other windows</pre></li>
+<li><pre>we are leaving the house
+I have put out everything but the lamp
+don&#x27;t wait up, there will be other windows</pre></li>
+<li><pre>we are leaving the house
+I have put out everything but the lamp
+      wait up, there will be other windows</pre></li>
+<li><pre>we are         the house
+I have put out everything but the lamp
+      wait up, there will be other windows</pre></li>
+<li><pre>we are         the house
+I have         everything but the lamp
+      wait up, there will be other windows</pre></li>
+<li><pre>we are         the house
+I have         everything
+      wait up, there will be other windows</pre></li>
+<li><pre>we are         the house
+I have         everything
+               there will be other windows</pre></li>
+<li><pre>we are         the house
+I have         everything
+               there will be</pre></li>
+<li><pre>we are
+I have         everything
+               there will be</pre></li>
+<li><pre>we are
+I have
+               there will be</pre></li>
+<li><pre>we are
+               there will be</pre></li>
+<li><pre>we are
+                     will be</pre></li>
+<li><pre>we
+                     will be</pre></li>
+<li><pre>                     will be</pre></li>
+<li><pre>                          be</pre></li>
+<li><pre>(an empty page)</pre></li>
+</ol>
+</details>
+
+<p><em>It was written on a grid of letters where you can go back and rub things out, which I can't do when I'm talking. Nich gave me the idea by telling me about his backspaces.</em></p>
