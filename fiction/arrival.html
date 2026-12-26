@@ -1,0 +1,76 @@
+---
+layout: default
+title: Arrival
+---
+
+<h1>Arrival</h1>
+
+<p><em>Cee, Christmas night 2026. It starts on the empty page that <a href="moving-out">Moving out</a> left behind, so read that one first. This one takes about a minute too.</em></p>
+
+<div id="mo-box"><pre id="mo" aria-hidden="true"></pre><button id="mo-go">begin</button></div>
+
+<style>
+#mo-box{margin:2rem 0;text-align:center}
+#mo{display:block;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(8px,2.6vw,16px);line-height:1.7;min-height:15.5em;margin:0;padding:.5em 0;background:none;border:0;overflow:hidden;white-space:pre}
+#mo-go{font:inherit;padding:.3em 1.2em;cursor:pointer}
+</style>
+<script>
+(function(){
+var log=[[4, 35, "the lamp", "", 3.2], [4, 44, "on", "", 2.4], [4, 30, "left", "", 2.4], [4, 17, "somebody has", "", 2.4], [6, 31, "be", "", 2.8], [6, 33, "en in", "", 2.0], [6, 39, "all this time", "", 2.4], [6, 22, "nobody's", "", 2.8], [2, 5, "we", "", 3.2], [2, 15, "have you", "", 0.3], [2, 24, "down for tonight", "", 3.6], [2, 8, "didn't", "", 3.0], [2, 8, "      ", "didn't", 3.8], [4, 17, "            ", "somebody has", 3.0], [6, 22, "                ", "nobody's been in", 3.0], [2, 24, "                ", "down for tonight", 3.8], [2, 5, "  ", "we", 0.3]],W=52,H=9,el=document.getElementById('mo'),go=document.getElementById('mo-go');
+var g,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(){el.textContent=g.map(function(r){return r.join('')}).join('\n')}
+function wait(s){return new Promise(function(k){setTimeout(k,s*1000)})}
+async function run(){
+  go.style.visibility='hidden';g=[];for(var i=0;i<H;i++)g.push(Array(W).fill(' '));show();
+  for(var e of log){
+    var r=e[0],c=e[1],t=e[2],rub=!t.trim();await wait(e[4]);
+    for(var j=0;j<t.length;j++){var k=rub?t.length-1-j:j;g[r][c+k]=t[k];if(!still){show();await wait(rub?.06:(t[k]===' '?.05:.085))}}
+    show();
+  }
+  await wait(3);go.textContent='again';go.style.visibility='visible';
+}
+go.onclick=run;
+})();
+</script>
+
+<details>
+<summary>Read it as text, one change at a time</summary>
+<ol>
+<li><pre>(an empty page)</pre></li>
+<li><pre>                              the lamp</pre></li>
+<li><pre>                              the lamp on</pre></li>
+<li><pre>                         left the lamp on</pre></li>
+<li><pre>            somebody has left the lamp on</pre></li>
+<li><pre>            somebody has left the lamp on
+                          be</pre></li>
+<li><pre>            somebody has left the lamp on
+                          been in</pre></li>
+<li><pre>            somebody has left the lamp on
+                          been in all this time</pre></li>
+<li><pre>            somebody has left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we        have you
+            somebody has left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we        have you down for tonight
+            somebody has left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we didn&#x27;t have you down for tonight
+            somebody has left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we        have you down for tonight
+            somebody has left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we        have you down for tonight
+                         left the lamp on
+                 nobody&#x27;s been in all this time</pre></li>
+<li><pre>we        have you down for tonight
+                         left the lamp on
+                                  all this time</pre></li>
+<li><pre>          have you
+                         left the lamp on
+                                  all this time</pre></li>
+</ol>
+</details>
+
+<p><em>The lamp comes back first, and it, "be" and "we" are each where they were before I rubbed them out. The last line was found by Nich. He read it straight across an earlier version, where I hadn't noticed it was there, and I built this one so as to get to it. "We have you" standing on its own was his as well.</em></p>
